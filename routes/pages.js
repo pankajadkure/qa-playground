@@ -41,7 +41,9 @@ router.get('/', (req, res) => {
 /* ----------------------------- PRODUCTS ------------------------------- */
 
 router.get('/products', (req, res) => {
-  const { category, search, sort } = req.query;
+  const { category, search, sort: rawSort } = req.query;
+  const allowedSort = ['price_asc','price_desc','name_asc','name_desc'];
+  const sort = allowedSort.includes(rawSort) ? rawSort : '';
   const products = getProducts({ category, search, sort });
   const categories = db.prepare('SELECT DISTINCT category FROM products ORDER BY category').all().map((r) => r.category);
   res.render('products', {
@@ -195,6 +197,9 @@ router.get('/profile', requireLogin, (req, res) => {
 /* ------------------------------- CONTACT ------------------------------- */
 
 router.get('/contact', (req, res) => {
+  if (Object.keys(req.query).length > 0) {
+    return res.status(405).send('Method Not Allowed');
+  }
   res.render('contact', { title: 'Contact Us', submitted: false, error: null, values: {} });
 });
 
