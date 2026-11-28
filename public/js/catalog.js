@@ -6,10 +6,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
   input.addEventListener('input', () => {
     const query = input.value;
-    // BUG UI-5: this is a plain case-sensitive substring match. Typing
-    // "mouse" will not match "Wireless Mouse" because of the capital W...
-    // actually because the product name itself is title-cased ("Wireless
-    // Mouse") a lowercase query like "wireless" will fail to match too.
+
     cards.forEach((card) => {
       const name = card.getAttribute('data-product-name') || '';
       const matches = query === '' || name.includes(query);

@@ -14,12 +14,12 @@
     <select name="category" id="category-select" data-testid="category-select" onchange="this.form.submit()">
       <option value="">All Categories</option>
       <% categories.forEach(function(c) { %>
-        <option value="<%= c %>" <%= filters.category === c ? 'selected' : '' %>><%= c %></option>
+        <option value="<%= c.replace(/"/g, '&quot;') %>" <%= filters.category === c ? 'selected' : '' %>><%= c %></option>
       <% }); %>
     </select>
     <select name="sort" id="sort-select" data-testid="sort-select" onchange="this.form.submit()">
       <option value="">Default order</option>
-      <option value="price_asc" <%= filters.sort === 'price_asc' ? 'selected' : '' %>>Price: Low to High</option>
+      <option value="price_asc" <% if (filters.sort === 'price_asc') { %>selected<% } %>>Price: Low to High</option>
       <option value="price_desc" <%= filters.sort === 'price_desc' ? 'selected' : '' %>>Price: High to Low</option>
       <option value="name_asc" <%= filters.sort === 'name_asc' ? 'selected' : '' %>>Name: A to Z</option>
       <option value="name_desc" <%= filters.sort === 'name_desc' ? 'selected' : '' %>>Name: Z to A</option>

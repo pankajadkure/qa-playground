@@ -195,6 +195,9 @@ router.get('/profile', requireLogin, (req, res) => {
 /* ------------------------------- CONTACT ------------------------------- */
 
 router.get('/contact', (req, res) => {
+  if (Object.keys(req.query).length) {
+    return res.status(405).send('Method Not Allowed');
+  }
   res.render('contact', { title: 'Contact Us', submitted: false, error: null, values: {} });
 });
 
